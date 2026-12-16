@@ -1,0 +1,1080 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="widtht=device-width, initial-scle=1.0">
+        <title>JAY 5PIRIT - DJ Website</title>
+ <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050a06;
+    color: #d7e2d5;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .13;
+    z-index: 10;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 28px 6%;
+    border-bottom: 1px solid #24452e;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.logo {
+    color: #39ff14;
+    font-weight: 900;
+}
+
+nav a {
+    color: #b3c5b2;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #39ff14;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url("./images/background.jpg") center center / cover no-repeat;
+}
+
+.subtitle {
+    color: #ffffff;
+    letter-spacing: 8px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(55px, 12vw, 150px);
+    font-weight: 1000;
+    letter-spacing: -8px;
+    color: #d5e5d2;
+    text-shadow: 0 0 35px #39ff1430;
+}
+
+.hero p {
+    margin-top: 20px;
+    color: #8b9b8b;
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.enter {
+    margin-top: 45px;
+    padding: 15px 40px;
+    border: 1px solid #000000;
+    color: #000000;
+    text-decoration: none;
+    letter-spacing: 4px;
+    transition: .3s;
+}
+
+.enter:hover {
+    background: #050a06;
+    color: #39ff14;
+    border-color: #000000;
+    box-shadow: 0 0 30px #39ff14;
+}
+section {
+    padding: 100px 10%;
+}
+
+.section-title {
+    color: #39ff14;
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin-bottom: 35px;
+}
+
+.music-box {
+    border: 1px solid #24452e;
+    padding: 35px;
+    background: #0a160d;
+}
+
+.music-box h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.music-box p {
+    color: #879687;
+    font-size: 13px;
+}
+
+.about {
+    color: #a4b2a3;
+    line-height: 2;
+    max-width: 650px;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #536453;
+    font-size: 10px;
+    letter-spacing: 4px;
+    border-top: 1px solid #24452e;
+}
+
+@media(max-width:600px) {
+    nav a {
+        margin-left: 8px;
+        font-size: 9px;
+    }
+
+    h1 {
+        letter-spacing: -4px;
+    }
+}
+* {
+cursor: url("./images/gta_cursor.cur") 4 2, auto;
+}
+a:hover,
+button:hover,
+.enter:hover {
+    cursor: url("./images/gta_cursor_green.cur") 4 2, pointer;
+}
+.player-section {
+padding: 80px 10%;
+}
+
+.player {
+display: flex;
+gap: 30px;
+padding: 25px;
+border: 1px solid #24452e;
+background: #080f09;
+max-width: 700px;
+}
+
+.player-cover {
+width: 180px;
+min-width: 180px;
+height: 180px;
+background: #102b17;
+border: 1px solid #39ff14;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+color: #39ff14;
+text-align: center;
+font-size: 30px;
+font-weight: 900;
+}
+
+.player-cover small {
+font-size: 8px;
+letter-spacing: 2px;
+margin-top: 10px;
+}
+
+.player-info {
+flex: 1;
+}
+
+.track-label {
+color: #39ff14;
+font-size: 10px;
+letter-spacing: 4px;
+}
+
+.player-info h2 {
+margin-top: 15px;
+font-size: 25px;
+}
+
+.player-info p {
+color: #879687;
+font-size: 11px;
+letter-spacing: 3px;
+margin: 8px 0 20px;
+}
+
+#progress {
+width: 100%;
+accent-color: #39ff14;
+cursor: pointer;
+}
+
+.player-time {
+display: flex;
+justify-content: space-between;
+color: #879687;
+font-size: 10px;
+}
+
+.player-controls {
+display: flex;
+gap: 12px;
+margin-top: 20px;
+}
+
+.player-controls button {
+background: transparent;
+border: 1px solid #39ff14;
+color: #39ff14;
+padding: 10px 22px;
+cursor: pointer;
+letter-spacing: 2px;
+}
+
+.player-controls button:hover {
+background: #39ff14;
+color: #050a06;
+}
+
+@media(max-width:600px) {
+.player {
+flex-direction: column;
+}
+
+.player-cover {
+    width: 100%;
+}
+}
+.contact-section {
+    padding: 100px 10%;
+    text-align: center;
+    border-top: 1px solid #24452e;
+}
+
+.contact-section h2 {
+    font-size: 38px;
+    letter-spacing: 5px;
+    margin: 20px 0 40px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.social-links a {
+    color: #39ff14;
+    border: 1px solid #24452e;
+    padding: 16px 25px;
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: #39ff14;
+    color: #050a06;
+    box-shadow: 0 0 20px #39ff14;
+}
+
+.contact-footer {
+    margin-top: 80px;
+    color: #526052;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* GREEN GLOW */
+
+.section-title,
+.contact-section h2 {
+    text-shadow: 0 0 8px #39ff14,
+                 0 0 18px #39ff14;
+}
+
+/* OLD INTERNET FLICKER */
+
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 80%, 100% {
+        opacity: 1;
+    }
+    20%, 22%, 81% {
+        opacity: 0.75;
+    }
+}
+
+.contact-section h2 {
+    animation: flicker 4s infinite;
+}
+/* VHS EFFECT */
+
+body {
+position: relative;
+}
+
+body::before {
+content: "";
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 9;
+opacity: 0.12;
+
+background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(57, 255, 20, 0.12) 3px,
+    transparent 4px
+);
+}
+
+/* VHS GLITCH */
+
+@keyframes vhs-glitch {
+0%, 95%, 100% {
+transform: translateX(0);
+}
+96% {
+transform: translateX(2px);
+}
+97% {
+transform: translateX(-2px);
+}
+98% {
+transform: translateX(1px);
+}
+}
+
+.hero h1 {
+animation: vhs-glitch 5s infinite;
+}
+
+/* VHS LINE */
+
+.vhs-line {
+position: fixed;
+top: -10%;
+left: 0;
+width: 100%;
+height: 3px;
+background: rgba(57, 255, 20, 0.25);
+box-shadow: 0 0 12px #39ff14;
+z-index: 11;
+pointer-events: none;
+animation: vhs-scan 8s linear infinite;
+}
+
+@keyframes vhs-scan {
+from {
+top: -10%;
+}
+to {
+top: 110%;
+}
+}
+.camera-ui {
+    position: fixed;
+    top: 80px;
+    right: 10px;
+    left: auto;
+    z-index: 20;
+    color: #39ff14;
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px #39ff14;
+    pointer-events: none;
+    text-align: right;
+}
+.rec {
+    transform: translateY(15px);
+    transform: translateX(47px)
+}
+.rec {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.rec span {
+    width: 8px;
+    height: 8px;
+    background: #39ff14;
+    border-radius: 50%;
+    animation: rec-blink 1s infinite;
+}
+
+@keyframes rec-blink {
+    50% { opacity: 0; }
+}
+/* MODERN ITUNES STYLE */
+
+.player {
+position: relative;
+display: flex;
+gap: 30px;
+padding: 65px 30px 30px;
+background: linear-gradient(145deg, #171d18, #090e0a);
+border: 1px solid #354337;
+border-radius: 12px;
+box-shadow: 0 15px 40px rgba(0,0,0,.5);
+max-width: 750px;
+}
+
+.player::before {
+content: "●  JAY SPIRIT     /     MUSIC LIBRARY";
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+box-sizing: border-box;
+padding: 17px 22px;
+background: #202a21;
+color: #39ff14;
+font-size: 11px;
+letter-spacing: 2px;
+border-bottom: 1px solid #354337;
+border-radius: 12px 12px 0 0;
+}
+
+.player-cover {
+width: 200px;
+min-width: 200px;
+height: 200px;
+border-radius: 8px;
+border: 1px solid #354337;
+box-shadow: 0 8px 25px rgba(0,0,0,.5);
+}
+
+.player-info h2 {
+font-size: 27px;
+letter-spacing: 1px;
+}
+
+.track-label {
+color: #39ff14;
+font-size: 10px;
+letter-spacing: 3px;
+}
+
+.player-controls button {
+background: #39ff14;
+border: none;
+border-radius: 6px;
+color: #050a06;
+padding: 12px 32px;
+font-weight: bold;
+letter-spacing: 2px;
+transition: .2s;
+}
+
+.player-controls button:hover {
+background: #a1ff8c;
+box-shadow: 0 0 18px rgba(57,255,20,.3);
+}
+
+#progress {
+accent-color: #39ff14;
+cursor: pointer;
+}
+
+@media(max-width:600px) {
+.player {
+flex-direction: column;
+align-items: center;
+}
+
+.player-info {
+    width: 100%;
+}
+}
+.track-list {
+    margin-top: 30px;
+    border-top: 1px solid #354337;
+}
+
+.track-list-title {
+    color: #39ff14;
+    font-size: 10px;
+    letter-spacing: 3px;
+    padding: 18px 0 10px;
+}
+
+.track-item {
+    display: grid;
+    grid-template-columns: 30px 1fr auto;
+    gap: 12px;
+    padding: 13px 10px;
+    color: #a0aaa0;
+    font-size: 11px;
+    border-bottom: 1px solid #263329;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.track-item:hover,
+.track-item.active {
+    background: #19251b;
+    color: #39ff14;
+}
+nav button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+nav button:hover {
+    color: #39ff14;
+}
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a,
+nav button {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    line-height: 1;
+}
+.discography-view {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow-y: auto;
+    background: #050a06;
+    color: #dce8dc;
+    padding: 40px 8%;
+opacity: 0;
+transform: translateX(100%);
+transition: opacity .45s ease, transform .45s ease;
+}
+.discographyder {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #24452e;
+    padding-bottom: 20px;
+    color: #39ff14;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+#closeDiscography {
+    background: none;
+    border: 1px solid #39ff14;
+    color: #39ff14;
+    padding: 10px 15px;
+    font-size: 18px;
+}
+
+.discography-view h1 {
+    font-size: 42px;
+    margin-top: 55px;
+    letter-spacing: 4px;
+}
+
+.discography-subtitle {
+    color: #788778;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 35px;
+}
+
+.release-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
+    gap: 25px;
+}
+
+.release-card {
+    padding: 15px;
+    background: #101810;
+    border: 1px solid #263329;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.release-card:hover {
+    background: #19251b;
+    border-color: #39ff14;
+    transform: translateY(-4px);
+}
+
+.release-cover {
+    aspect-ratio: 1;
+    background: #14251a;
+    border: 1px solid #354337;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #39ff14;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.release-card h3 {
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.release-card p {
+    color: #788778;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+#discographyView {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 9999;
+    overflow-y: auto;
+    background: #050a06;
+    padding: 40px 8%;
+}
+.music-box {
+    border: 1px solid #24452e;
+    background: linear-gradient(135deg, #0b160d, #050805);
+    padding: 18px;
+    margin: 30px 0;
+    min-height: 220px;
+    position: relative;
+}
+
+.music-box-top,
+.music-box-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #63836a;
+}
+
+.music-box-content {
+    padding: 30px 10px 10px;
+}
+
+.music-box-title h2 {
+    color: #39ff14;
+    font-size: 38px;
+    letter-spacing: 5px;
+    margin: 0;
+}
+
+.music-box-title p {
+    color: #a0b5a2;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.music-box-status {
+    color: #39ff14;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 25px 0;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #39ff14;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.music-box-bottom {
+    border-top: 1px solid #24452e;
+    padding-top: 12px;
+}
+#info {
+    scroll-margin-top: 100px;
+    position: relative;
+}
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 35px;
+    width: 65px;
+    height: 65px;
+    background: transparent;
+    border: none;
+    color: #39ff14;
+    font-size: 58px;
+    font-weight: 300;
+    transform: scaleX(2.5);
+    cursor: pointer;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .4s, visibility .4s;
+}
+
+#backToTop.visible {
+    opacity: 1;
+    visibility: visible;
+    animation: arrowFloat 1.5s ease-in-out infinite;
+}
+
+@keyframes arrowFloat {
+    0%, 100% { transform: translateY(0) scaleX(2.2); }
+    50% { transform: translateY(-8px) scaleX(2.2); }
+}
+.discography-view.open {
+    opacity: 1;
+    transform: translateX(0);
+}
+#new {
+    scroll-margin-top: 140px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+</style>
+ </head>
+ <body>
+<header>
+    <div class="logo">JAY SPIRIT®</div>
+   <nav>
+   <a href="#info" id="infoLink">INFO</a>
+    <button type="button" id="discographyBtn">DISCOGRAPHY</button>
+    <a href="#about" id="aboutLink">ABOUT</a>
+   <a href="#socials" id="elseLink">ELSE</a>
+   <a href="#new" id="newLink">NEW</a>
+</nav>
+</header>
+<main>
+    <div class="hero">
+        <div class="subtitle">WELCOME TO MY WORLD</div>
+        <h1>JAY SPIRIT</h1>
+        <p>UNDERGROUND MUSIC</p>
+        <a href="#" class="enter" id="enterDiscography">ENTER</a>
+    </div>
+    <section id="music">
+    <div class="section-title">01 / MUSIC</div>
+   <div class="music-box" id="info">
+    <div class="music-box-top">
+        <span>JAY SPIRIT®</span>
+        <span>UPCOMING RELEASE / 001</span>
+    </div>
+    <div class="music-box-status">
+    <span class="status-dot"></span>
+    CURRENT STATUS: IN PROGRESS
+</div>
+
+<div class="music-box-bottom">
+    <span>NO RELEASE DATE</span>
+    <span>© JAY SPIRIT 2026</span>
+</div>
+</div>
+</section>
+<section>
+    <section class="player-section">
+    <div class="section-title">NOW PLAYING</div>
+    <div class="player-info">
+    <div class="track-label" id="new">CURRENT TRACK</div>
+    <h2 id="trackName">but spirit</h2>
+    <p>JAY SPIRIT</p>
+
+    <audio id="audio" src="music/but spirit.mp3"></audio>
+
+    <input type="range" id="progress" value="0" min="0" max="100">
+
+    <div class="player-time">
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+    </div>
+
+    <div class="player-controls">
+    <button id="playBtn">PLAY</button>
+</div>
+<div class="track-item active"
+     onclick="selectTrack('but spirit', 'music/but spirit.mp3', this)">
+    <span>01</span>
+    <span>but spirit</span>
+    <span>JAY SPIRIT</span>
+</div>
+
+<div class="track-item"
+     onclick="selectTrack('track 02', 'music/track02.mp3', this)">
+    <span>02</span>
+    <span>track 02</span>
+    <span>JAY SPIRIT</span>
+</div>
+
+<div class="track-item"
+     onclick="selectTrack('track 03', 'music/track03.mp3', this)">
+    <span>03</span>
+    <span>track 03</span>
+    <span>JAY SPIRIT</span>
+</div>
+</div>
+</section>
+
+<section id="about">
+    <div class="section-title">02 / ABOUT</div>
+    <div class="about">
+        JAY SPIRIT — independent artist.
+        <br>
+        Dark sounds. Different vision.
+        <br>
+        Welcome to my world.
+    </div>
+</section>
+</main>
+<footer>
+    JAY SPIRIT © 2026 — ALL RIGHTS RESERVED
+</footer>
+ <script>
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
+const currentTime = document.getElementById("currentTime");
+const duration = document.getElementById("duration");
+
+function formatTime(seconds) {
+    if (!isFinite(seconds)) return "0:00";
+    const min = Math.floor(seconds / 60);
+    const sec = Math.floor(seconds % 60);
+    return min + ":" + String(sec).padStart(2, "0");
+}
+
+playBtn.onclick = () => {
+    if (audio.paused) {
+        audio.play();
+    } else {
+        audio.pause();
+    }
+};
+
+audio.addEventListener("play", () => {
+    playBtn.textContent = "PAUSE";
+});
+
+audio.addEventListener("pause", () => {
+    playBtn.textContent = "PLAY";
+});
+audio.addEventListener("loadedmetadata", () => {
+    duration.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener("timeupdate", () => {
+    currentTime.textContent = formatTime(audio.currentTime);
+    progress.value = audio.duration
+        ? (audio.currentTime / audio.duration) * 100
+        : 0;
+});
+
+progress.oninput = () => {
+    if (audio.duration) {
+        audio.currentTime = (progress.value / 100) * audio.duration;
+    }
+};
+function selectTrack(name, src, element) {
+audio.src = src;
+audio.load();
+
+document.getElementById("trackName").textContent = name;
+
+document.querySelectorAll(".track-item").forEach(track => {
+    track.classList.remove("active");
+});
+
+element.classList.add("active");
+
+audio.play();
+}
+</script>
+<div class="social-links" id="socials">
+    <a href="https://on.soundcloud.com/O4RccnPj3ryofLMqtF" target="_blank">SOUNDCLOUD</a>
+    <a href="https://t.me/jayindustry" target="_blank">TELEGRAM</a>
+    <a href="https://www.instagram.com/jay5pirit?cnvx=cnh0dm1zOHN0MnBs&utm_source=qr" target="_blank">INSTAGRAM</a>
+    <a href="https://www.tiktok.com/@jay5pirit?_r=1&_t=ZS-9CHIgIXlEGN" target="_blank">TIKTOK</a>
+</div>
+
+<p class="contact-footer">JAY SPIRIT © 2026</p>
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, {
+    threshold:  0.5
+});
+
+document.querySelectorAll(
+    ".player-section, .contact-section"
+).forEach(section => {
+    section.classList.add("reveal");
+    observer.observe(section);
+});
+</script>
+<div class="camera-ui">
+    <div class="rec"><span></span> REC</div>
+    <div class="camera-date" id="cameraDate"></div>
+</div>
+<script>
+document.getElementById("cameraDate").textContent =
+    new Date().toLocaleDateString("en-US");
+</script>
+<div class="discography-view" id="discographyView">
+    <div class="discographyder">
+    <span>JAY SPIRIT / DISCOGRAPHY</span>
+    <button id="closeDiscography">✕</button>
+</div>
+
+<h1>ARCHIVE</h1>
+<p class="discography-subtitle">ALBUMS & SINGLES</p>
+
+<div class="release-grid">
+
+    <div class="release-card" onclick="openRelease('album')">
+        <div class="release-cover">
+            TRY NOT<br>TO CRY
+        </div>
+        <h3>TRY NOT TO CRY</h3>
+        <p>ALBUM · JAY SPIRIT</p>
+    </div>
+
+    <div class="release-card" onclick="openRelease('single')">
+        <div class="release-cover">
+            BUT<br>SPIRIT
+        </div>
+        <h3>BUT SPIRIT</h3>
+        <p>SINGLE · JAY SPIRIT</p>
+    </div>
+
+</div>
+
+<div id="releaseDetails"></div>
+</div>
+<script>
+const discographyBtn = document.getElementById("discographyBtn");
+const discographyView = document.getElementById("discographyView");
+const closeDiscography = document.getElementById("closeDiscography");
+
+discographyBtn.addEventListener("click", () => {
+discographyView.style.display = "block";
+
+requestAnimationFrame(() => {
+    discographyView.classList.add("open");
+});
+});
+document.getElementById("enterDiscography").addEventListener("click", function(e) {
+e.preventDefault();
+discographyView.style.display = "block";
+
+requestAnimationFrame(() => {
+    discographyView.classList.add("open");
+});
+});
+
+closeDiscography.addEventListener("click", () => {
+discographyView.classList.remove("open");
+
+setTimeout(() => {
+    discographyView.style.display = "none";
+}, 450);
+});
+</script>
+<script>
+document.getElementById("infoLink").addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const target = document.getElementById("info");
+    const position = target.getBoundingClientRect().top + window.scrollY - 100;
+
+    window.scrollTo({
+        top: position,
+        behavior: "smooth"
+    });
+});
+</script>
+<button id="backToTop" type="button">^</button>
+
+<script>
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 400) {
+        backToTop.classList.add("visible");
+    } else {
+        backToTop.classList.remove("visible");
+    }
+});
+
+backToTop.addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+document.getElementById("aboutLink").addEventListener("click", function(e) {
+e.preventDefault();
+
+const target = document.getElementById("about");
+const position = target.getBoundingClientRect().top + window.scrollY - 100;
+
+window.scrollTo({
+    top: position,
+    behavior: "smooth"
+});
+});
+document.getElementById("elseLink").addEventListener("click", function(e) {
+e.preventDefault();
+const target = document.getElementById("socials");
+const position = target.getBoundingClientRect().top + window.scrollY - 100;
+
+window.scrollTo({
+    top: position,
+    behavior: "smooth"
+});
+});
+</script>
+</body>
+    </html>
