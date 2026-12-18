@@ -142,15 +142,19 @@ footer {
     border-top: 1px solid #24452e;
 }
 
-@media(max-width:600px) {
-    nav a {
-        margin-left: 8px;
-        font-size: 9px;
-    }
+@media (max-width: 600px) {
+.camera-ui {
+top: 110px;
+right: 15px;
+font-size: 10px;
+transform: none;
+}
 
-    h1 {
-        letter-spacing: -4px;
-    }
+.rec {
+    transform: translateX(0);
+    position: relative;
+    right: 0;
+}
 }
 * {
 cursor: url("./images/gta_cursor.cur") 4 2, auto;
