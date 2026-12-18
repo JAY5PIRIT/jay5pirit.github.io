@@ -142,24 +142,6 @@ footer {
     border-top: 1px solid #24452e;
 }
 
-@media (max-width: 600px) {
-.camera-ui {
-position: fixed;
-top: 100px;          /* положение вверх/вниз */
-right: 15px;         /*положение вправо/влево */
-font-size: 10px;
-transform: none;
-z-index: 9999;
-}
-
-.rec {
-    position: relative;
-    top: 0px;            /* положение вверх/вниз */
-    left: 40px;            /* положение вправо/влево */
-    right: auto;
-    transform: none;
-}
-}
 * {
 cursor: url("./images/gta_cursor.cur") 4 2, auto;
 }
@@ -409,20 +391,7 @@ to {
 top: 110%;
 }
 }
-.camera-ui {
-    position: fixed;
-    top: 80px;
-    right: 10px;
-    left: auto;
-    z-index: 20;
-    color: #39ff14;
-    font-family: monospace;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-shadow: 0 0 8px #39ff14;
-    pointer-events: none;
-    text-align: right;
-}
+
 .rec {
     transform: translateY(15px);
     transform: translateX(47px)
@@ -948,12 +917,6 @@ section,
     font-size: 11px;
 }
 
-.camera-ui {
-    top: 10px;
-    right: 8px;
-    font-size: 9px;
-}
-
 #backToTop {
     right: 18px;
     bottom: 18px;
@@ -1010,38 +973,39 @@ nav button {
     font-size: 13px;
 }
 }
-@media (max-width: 600px) {
+/* CAMERA — DESKTOP */
 .camera-ui {
-top: 65px;
-right: 8px;
-font-size: 10px;
-transform: scale(0.85);
-transform-origin: top right;
-}
-
-.rec {
-    transform: none;
-}
-}
-/* CAMERA — PC */
-.camera-ui {
-position: fixed !important;
-top: 20px !important;
-right: 20px !important;
-left: auto !important;
+position: fixed;
+top: 20px;
+right: 20px;
+left: auto;
+bottom: auto;
 z-index: 9999;
+color: #39ff14;
+font-family: monospace;
+font-size: 12px;
+letter-spacing: 2px;
+text-shadow: 0 0 8px #39ff14;
+pointer-events: none;
+text-align: right;
 }
 
-/* CAMERA — PHONE */
+/* CAMERA — MOBILE */
 @media (max-width: 600px) {
 .camera-ui {
-top: 20px !important;
-left: 15px !important;
-right: auto !important;
+top: 20px;
+left: 15px;
+right: auto;
+bottom: auto;
+font-size: 10px;
+text-align: left;
 }
 
 .rec {
     position: relative;
+    top: 0;
+    left: 40px;
+    right: auto;
     transform: none;
 }
 }
