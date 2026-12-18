@@ -392,25 +392,6 @@ top: 110%;
 }
 }
 
-.rec {
-    transform: translateY(15px);
-    transform: translateX(47px)
-}
-.rec {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-}
-
-.rec span {
-    width: 8px;
-    height: 8px;
-    background: #39ff14;
-    border-radius: 50%;
-    animation: rec-blink 1s infinite;
-}
-
 @keyframes rec-blink {
     50% { opacity: 0; }
 }
@@ -973,62 +954,6 @@ nav button {
     font-size: 13px;
 }
 }
-/* CAMERA — DESKTOP */
-.camera-ui {
-position: fixed;
-top: 20px;
-right: 20px;
-left: auto;
-bottom: auto;
-z-index: 9999;
-color: #39ff14;
-font-family: monospace;
-font-size: 12px;
-letter-spacing: 2px;
-text-shadow: 0 0 8px #39ff14;
-pointer-events: none;
-text-align: right;
-}
-
-/* CAMERA — MOBILE */
-@media (max-width: 600px) {
-.camera-ui {
-top: 20px;
-left: 15px;
-right: auto;
-bottom: auto;
-font-size: 10px;
-text-align: left;
-}
-
-.rec {
-    position: relative;
-    top: 0;
-    left: 40px;
-    right: auto;
-    transform: none;
-}
-}
-.camera-ui {
-    position: fixed !important;
-    inset: 20px 20px auto auto !important;
-    z-index: 999999 !important;
-    transform: none !important;
-    will-change: auto !important;
-}
-
-@media (max-width: 600px) {
-    .camera-ui {
-        inset: 20px auto auto 15px !important;
-    }
-}
-.rec {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: auto !important;
-    transform: none !important;
-}
 </style>
  </head>
  <body>
@@ -1209,11 +1134,6 @@ document.querySelectorAll(
     section.classList.add("reveal");
     observer.observe(section);
 });
-</script>
-
-<script>
-document.getElementById("cameraDate").textContent =
-    new Date().toLocaleDateString("en-US");
 </script>
 <div class="discography-view" id="discographyView">
     <div class="discographyder">
