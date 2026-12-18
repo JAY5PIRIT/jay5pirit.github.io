@@ -53,6 +53,7 @@ nav a:hover {
 }
 
 .hero {
+    position: relative;
     min-height: 85vh;
     display: flex;
     flex-direction: column;
@@ -954,6 +955,41 @@ nav button {
     font-size: 13px;
 }
 }
+.camera-ui {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    z-index: 20;
+    color: #d7e2d5;
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.rec {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.rec span {
+    width: 8px;
+    height: 8px;
+    background: red;
+    border-radius: 50%;
+    animation: recBlink 1s infinite;
+}
+
+@keyframes recBlink {
+    50% { opacity: 0; }
+}
+@media (max-width: 600px) {
+    .camera-ui {
+        right: auto;
+        left: 20px;
+        top: 20px;
+    }
+}
 </style>
  </head>
  <body>
@@ -973,7 +1009,11 @@ nav button {
         <h1>JAY SPIRIT</h1>
         <p>UNDERGROUND MUSIC</p>
         <a href="#" class="enter" id="enterDiscography">ENTER</a>
-    </div>
+    <div class="camera-ui">
+    <div class="rec"><span></span> REC</div>
+    <div class="camera-date" id="cameraDate"></div>
+</div>
+</div>
     <section id="music">
     <div class="section-title">01 / MUSIC</div>
    <div class="music-box" id="info">
@@ -1259,6 +1299,18 @@ const playerObserver = new IntersectionObserver((entries) => {
 const player = document.querySelector(".player-section");
 player.classList.add("reveal");
 playerObserver.observe(player);
+</script>
+<script>
+function updateCameraDate() {
+    const now = new Date();
+
+    document.getElementById("cameraDate").textContent =
+        now.toLocaleDateString("en-US") + " " +
+        now.toLocaleTimeString("en-US", { hour12: false });
+}
+
+updateCameraDate();
+setInterval(updateCameraDate, 1000);
 </script>
 </body>
     </html>
