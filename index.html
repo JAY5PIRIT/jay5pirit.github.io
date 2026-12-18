@@ -1009,6 +1009,19 @@ text-align: left;
     transform: none;
 }
 }
+.camera-ui {
+    position: fixed !important;
+    inset: 20px 20px auto auto !important;
+    z-index: 999999 !important;
+    transform: none !important;
+    will-change: auto !important;
+}
+
+@media (max-width: 600px) {
+    .camera-ui {
+        inset: 20px auto auto 15px !important;
+    }
+}
 </style>
  </head>
  <body>
@@ -1320,9 +1333,5 @@ const player = document.querySelector(".player-section");
 player.classList.add("reveal");
 playerObserver.observe(player);
 </script>
-<div class="camera-ui">
-    <div class="rec"><span></span> REC</div>
-    <div class="camera-date" id="cameraDate"></div>
-</div>
 </body>
     </html>
