@@ -144,16 +144,20 @@ footer {
 
 @media (max-width: 600px) {
 .camera-ui {
-top: 110px;
-right: 15px;
+position: fixed;
+top: 85px;          /* положение вверх/вниз /
+right: 15px;         / положение вправо/влево */
 font-size: 10px;
 transform: none;
+z-index: 9999;
 }
 
 .rec {
-    transform: translateX(0);
     position: relative;
-    right: 0;
+    top: 0px;            /* положение вверх/вниз */
+    left: 15px;            /* положение вправо/влево */
+    right: auto;
+    transform: none;
 }
 }
 * {
