@@ -145,7 +145,7 @@ footer {
 @media (max-width: 600px) {
 .camera-ui {
 position: fixed;
-top: 1500px;          /* положение вверх/вниз */
+top: 100px;          /* положение вверх/вниз */
 right: 15px;         /*положение вправо/влево */
 font-size: 10px;
 transform: none;
@@ -1022,6 +1022,11 @@ transform-origin: top right;
 .rec {
     transform: none;
 }
+}
+@media (max-width: 600px) {
+    .camera-ui {
+        top: 300px !important;
+    }
 }
 </style>
  </head>
