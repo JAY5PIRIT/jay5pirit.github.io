@@ -957,13 +957,17 @@ nav button {
 }
 .camera-ui {
     position: absolute;
-    top: 25px;
-    right: 25px;
+    right: 10px;
+    bottom: 5px;
     z-index: 20;
     color: #d7e2d5;
     font-family: monospace;
     font-size: 13px;
     letter-spacing: 2px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
 }
 
 .rec {
@@ -982,13 +986,6 @@ nav button {
 
 @keyframes recBlink {
     50% { opacity: 0; }
-}
-@media (max-width: 600px) {
-    .camera-ui {
-        right: auto;
-        left: 20px;
-        top: 20px;
-    }
 }
 </style>
  </head>
@@ -1012,7 +1009,7 @@ nav button {
     <div class="camera-ui">
     <div class="rec"><span></span> REC</div>
     <div class="camera-date" id="cameraDate"></div>
-</div>
+    </div>
 </div>
     <section id="music">
     <div class="section-title">01 / MUSIC</div>
@@ -1174,6 +1171,11 @@ document.querySelectorAll(
     section.classList.add("reveal");
     observer.observe(section);
 });
+</script>
+
+<script>
+document.getElementById("cameraDate").textContent =
+    new Date().toLocaleDateString("en-US");
 </script>
 <div class="discography-view" id="discographyView">
     <div class="discographyder">
