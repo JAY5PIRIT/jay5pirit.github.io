@@ -1000,18 +1000,120 @@ nav button {
         text-align: right;
     }
 }
+.auth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+}
+
+.auth-box {
+    position: relative;
+    width: 90%;
+    max-width: 380px;
+    padding: 40px 30px;
+    background: #080d08;
+    border: 1px solid #8cff65;
+    text-align: center;
+    color: #d7e2d5;
+}
+
+.auth-box h2 {
+    color: #8cff65;
+    letter-spacing: 5px;
+}
+
+.auth-box input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 15px 0;
+    padding: 13px;
+    background: #101810;
+    border: 1px solid #344434;
+    color: white;
+}
+
+.auth-box button:not(.auth-close) {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    background: transparent;
+    border: 1px solid #8cff65;
+    color: #8cff65;
+    cursor: pointer;
+}
+
+.auth-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+.auth-nav {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-left: 15px;
+    white-space: nowrap;
+}
+
+.auth-nav button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+}
+.auth-nav button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    padding: 0;
+    text-transform: inherit;
+}
+
+.auth-nav {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-left: -550px;
+    white-space: nowrap;
+}
+.auth-nav button {
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.auth-nav button:hover {
+    color: #b6ff00;
+}
 </style>
- </head>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
  <body>
 <header>
-    <div class="logo">JAY SPIRIT®</div>
-   <nav>
-   <a href="#info" id="infoLink">INFO</a>
-    <button type="button" id="discographyBtn">DISCOGRAPHY</button>
-    <a href="#about" id="aboutLink">ABOUT</a>
-   <a href="#socials" id="elseLink">ELSE</a>
-   <a href="#new" id="newLink">NEW</a>
-</nav>
+    <div class="logo">JAY SPIRIT®</div><div class="auth-nav"><button type="button" id="registerNavBtn">SIGN UP</button>/<button type="button" id="loginNavBtn">LOG IN</button></div>
+    <nav>
+        <a href="#info" id="infoLink">INFO</a>
+        <button type="button" id="discographyBtn">DISCOGRAPHY</button>
+        <a href="#about" id="aboutLink">ABOUT</a>
+        <a href="#socials" id="elseLink">ELSE</a>
+        <a href="#new" id="newLink">NEW</a>
+    </nav>
 </header>
 <main>
     <div class="hero">
@@ -1326,6 +1428,83 @@ function updateCameraDate() {
 
 updateCameraDate();
 setInterval(updateCameraDate, 1000);
+</script>
+<script>
+const SUPABASE_URL = 'https://usyobszgwppgqjfcnarn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ajHj_U1B9w9Nc7uLNORz-Q_7cQHmzSR';
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+console.log('JAY SPIRIT: Supabase connected');
+</script>
+<h2>JAY SPIRIT</h2>
+    <p>JOIN THE COMMUNITY</p>
+
+    <input id="authEmail" type="email" placeholder="EMAIL">
+    <input id="authPassword" type="password" placeholder="PASSWORD">
+
+    <button id="registerBtn">CREATE ACCOUNT</button>
+    <button id="loginBtn">LOG IN</button>
+
+    <p id="authMessage"></p>
+</div>
+<script>
+const authModal = document.getElementById('authModal');
+
+document.getElementById('registerBtn').addEventListener('click', async () => {
+    const email = document.getElementById('authEmail').value;
+    const password = document.getElementById('authPassword').value;
+    const message = document.getElementById('authMessage');
+
+    const { error } = await supabaseClient.auth.signUp({
+        email,
+        password
+    });
+
+    message.textContent = error
+        ? error.message
+        : 'Check your email to confirm registration.';
+});
+
+document.getElementById('loginBtn').addEventListener('click', async () => {
+const email = document.getElementById('authEmail').value.trim();
+const password = document.getElementById('authPassword').value;
+const message = document.getElementById('authMessage');
+
+const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+});
+
+console.log('LOGIN DATA:', data);
+console.log('LOGIN ERROR:', error);
+
+message.textContent = error
+    ? error.message
+    : 'WELCOME TO JAY SPIRIT';
+});
+
+document.getElementById('closeAuth').addEventListener('click', () => {
+    authModal.style.display = 'none';
+    localStorage.setItem('authPromptSeen', 'true');
+});
+
+window.addEventListener('load', async () => {
+    const { data } = await supabaseClient.auth.getSession();
+
+    if (!data.session && !localStorage.getItem('authPromptSeen')) {
+        authModal.style.display = 'flex';
+    }
+});
+</script>
+<script>
+async function logout() {
+    await supabaseClient.auth.signOut();
+    location.reload();
+}
 </script>
 </body>
     </html>
