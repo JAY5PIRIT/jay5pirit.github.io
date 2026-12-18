@@ -1023,10 +1023,27 @@ transform-origin: top right;
     transform: none;
 }
 }
+/* CAMERA — PC */
+.camera-ui {
+position: fixed !important;
+top: 20px !important;
+right: 20px !important;
+left: auto !important;
+z-index: 9999;
+}
+
+/* CAMERA — PHONE */
 @media (max-width: 600px) {
-    .camera-ui {
-        top: 250px !important;
-    }
+.camera-ui {
+top: 20px !important;
+left: 15px !important;
+right: auto !important;
+}
+
+.rec {
+    position: relative;
+    transform: none;
+}
 }
 </style>
  </head>
